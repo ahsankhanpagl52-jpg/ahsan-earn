@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHSAN EARN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#180d0d;color:#fff2d7;font-family:Arial,sans-serif}header{padding:18px;display:flex;justify-content:space-between;background:#211010;border-bottom:1px solid #69452c;position:sticky;top:0}.brand,h2,span{color:#f4c45b}a{color:#fff2d7;text-decoration:none;margin-left:12px}main{max-width:760px;margin:auto;padding:28px 18px}.tag,.card{border:1px solid #69452c;border-radius:12px;padding:16px}.tag{color:#f4c45b;letter-spacing:2px;font-size:12px}h1{font-size:clamp(42px,10vw,72px);line-height:.95;margin:40px 0 20px}p{color:#c9b6a4;line-height:1.6}.btn{background:#f4c45b;color:#24120c;border:0;border-radius:8px;padding:14px 18px;font-weight:bold;display:inline-block;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}.card{background:#281313}.demo{border:1px dashed #b88a42;padding:14px;color:#f6d99b;border-radius:8px}input{width:100%;padding:12px;margin:8px 0 14px;background:#160b0b;border:1px solid #69452c;color:white;border-radius:7px}.small{font-size:13px}footer{text-align:center;padding:24px;color:#a88e7b}
+</style></head><body>
+<header><b class="brand">✦ AHSAN EARN</b><nav><a href="#watch">WATCH</a><a href="#wallet">WALLET</a></nav></header>
+<main><div class="tag">WELCOME · PLAY FAIR · EARN SAFELY</div>
+<h1>WATCH<br>GOOD STUFF.<br><span>GET REWARDED.</span></h1>
+<p>Enjoy short videos and explore rewards. This is a starter demo: no real ads are served and no real money is earned or paid until approved ad, account, and payment services are connected.</p>
+<a class="btn" href="#watch">EXPLORE REWARDS →</a>
+<div class="grid" id="watch"><section class="card"><h2>▶ Watch area</h2><div class="demo">Demo video/ad placement</div><p class="small">A real rewarded-ad provider must approve your site and supply its official ad code. Never reward ordinary ad clicks or fake views.</p><button class="btn" disabled>Rewarded ads not connected</button></section>
+<section class="card" id="wallet"><h2>◈ Demo wallet</h2><p>Demo balance</p><h1 style="font-size:38px;margin:8px 0">Rs 0.00</h1><p class="small">Illustrative only; not withdrawable cash.</p></section></div>
+<div class="grid"><section class="card"><h2>Account preview</h2><label class="small">Email</label><input id="email" type="email" placeholder="you@example.com"><label class="small">Mobile number</label><input id="phone" type="tel" placeholder="03XXXXXXXXX"><button class="btn" onclick="demoLogin()">Preview sign-in</button><p id="notice" aria-live="polite"></p><p class="small">Demo only: no account is saved. Secure authentication is not connected.</p></section>
+<section class="card"><h2>Payment methods planned</h2><p>JazzCash · Easypaisa</p><p class="small">Payments are not connected. Withdrawals need a secure backend, user verification, and an authorized payment-provider process.</p></section></div></main>
+<footer>© AHSAN EARN · Demo website · No guaranteed earnings</footer>
+<script>function demoLogin(){let e=document.getElementById('email').value.trim(),p=document.getElementById('phone').value.trim();document.getElementById('notice').textContent=(!e&&!p)?'Enter an email or mobile number to preview.':'Preview only — no account was created.';}</script>
+</body></html>
