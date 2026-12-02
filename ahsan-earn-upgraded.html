@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHSAN EARN — Play & Rewards</title>
+<style>
+:root{--bg:#180d0d;--panel:#281313;--panel2:#211010;--gold:#f4c45b;--gold2:#ffd978;--cream:#fff2d7;--muted:#c9b6a4;--line:#69452c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,sans-serif}
+header{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{color:var(--gold);font-weight:800;letter-spacing:.3px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+a{color:var(--cream);text-decoration:none}
+nav a{font-size:14px;padding:8px 10px;border-radius:8px}
+nav a:hover{background:#3a1b16}
+main{max-width:900px;margin:auto;padding:26px 18px}
+.tag,.card{border:1px solid var(--line);border-radius:14px;padding:17px}
+.tag{color:var(--gold);letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(42px,10vw,72px);line-height:.95;margin:36px 0 18px}
+h2{color:var(--gold);margin:0 0 14px;font-size:24px}
+p{color:var(--muted);line-height:1.6}
+.btn{background:var(--gold);color:#24120c;border:0;border-radius:9px;padding:13px 17px;font-weight:800;display:inline-block;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:15px;margin-top:22px}
+.card{background:var(--panel);margin-top:16px}
+.demo{border:1px dashed #b88a42;padding:14px;color:#f6d99b;border-radius:8px;text-align:center}
+.small{font-size:13px}
+.balance{font-size:42px;font-weight:800;color:var(--gold);margin:8px 0}
+.statrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:#1c0e0e;border:1px solid #553322;border-radius:10px;padding:12px 15px;flex:1;min-width:120px}
+.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
+.gamebox{background:#170b0b;border:1px solid #553322;border-radius:12px;padding:15px;text-align:center}
+.gamearena{min-height:170px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at center,#3b2114,#170b0b)}
+.goldcoin{font-size:65px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 0 12px #f4c45b);transition:transform .08s}
+.goldcoin:active{transform:scale(.88)}
+input{width:100%;padding:12px;margin:8px 0 14px;background:#160b0b;border:1px solid var(--line);color:white;border-radius:7px}
+.notice{min-height:24px;color:var(--gold);font-weight:700}
+footer{text-align:center;padding:26px;color:#a88e7b}
+hr{border:0;border-top:1px solid #4b2a1b;margin:18px 0}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav{width:100%}nav a{margin:0;padding:8px 12px}main{padding:20px 14px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <b class="brand">✦ AHSAN EARN</b>
+  <nav aria-label="Main navigation">
+    <a href="#games">GAMES</a><a href="#rewards">REWARDS</a><a href="#wallet">WALLET</a>
+  </nav>
+</header>
+<main>
+  <div class="tag">WELCOME · PLAY FAIR · EARN SAFELY</div>
+  <h1>PLAY GAMES.<br>COLLECT COINS.<br><span style="color:var(--gold)">HAVE FUN.</span></h1>
+  <p>Play a quick game and collect demo coins. This is a starter demo: coins have no cash value, cannot be withdrawn, and are stored only in this browser.</p>
+  <a class="btn" href="#games">PLAY NOW →</a>
+
+  <div class="statrow" aria-live="polite">
+    <div class="stat">Your coins<strong><span id="topCoins">0</span> 🪙</strong></div>
+    <div class="stat">Tap Gold best<strong><span id="topBest">0</span></strong></div>
+  </div>
+
+  <section class="grid" id="games">
+    <div class="card">
+      <h2>🎮 Tap Gold</h2>
+      <p>Tap the gold coin as many times as you can in 15 seconds. Every tap earns 1 demo coin.</p>
+      <div class="gamebox">
+        <div class="statrow" style="justify-content:center">
+          <div class="stat">Time<strong id="timeLeft">15s</strong></div>
+          <div class="stat">Taps<strong id="tapCount">0</strong></div>
+        </div>
+        <div class="gamearena"><button class="goldcoin" id="coin" aria-label="Tap gold coin" disabled>🪙</button></div>
+        <p id="gameMessage" class="notice">Press Start to play!</p>
+        <button class="btn" id="startGame">START GAME</button>
+      </div>
+    </div>
+
+    <div class="card" id="rewards">
+      <h2>🎁 Daily Bonus</h2>
+      <p>Collect a once-per-day demo bonus. Come back tomorrow to claim it again.</p>
+      <div class="demo">
+        <div style="font-size:44px">🎁</div>
+        <div class="balance" style="font-size:32px">+25 🪙</div>
+        <p id="dailyStatus" class="notice">Ready to claim</p>
+        <button class="btn" id="claimDaily">CLAIM DAILY BONUS</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="wallet">
+      <h2>◈ Demo Wallet</h2>
+      <p>Your current demo coin balance</p>
+      <div class="balance"><span id="walletCoins">0</span> 🪙</div>
+      <p class="small">Demo coins only. No cash value and no withdrawals.</p>
+      <hr>
+      <p class="small">Coins are saved in this browser using local storage. Clearing browser data or switching devices may reset your balance.</p>
+    </div>
+
+    <div class="card">
+      <h2>👤 Account Preview</h2>
+      <label class="small" for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+      <label class="small" for="phone">Mobile number</label>
+      <input id="phone" type="tel" placeholder="03XXXXXXXXX">
+      <button class="btn" id="previewLogin">PREVIEW SIGN-IN</button>
+      <p id="notice" class="notice" aria-live="polite"></p>
+      <p class="small">Demo only: no account is created and no personal information is sent or saved.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📺 Watch area</h2>
+    <div class="demo">Video / rewarded-ad placement</div>
+    <p class="small">A real rewarded-ad provider must approve your website and provide its official integration. Never reward ordinary ad clicks or fake views.</p>
+    <button class="btn" disabled>REWARDED ADS NOT CONNECTED</button>
+  </section>
+
+  <section class="card">
+    <h2>Payment methods planned</h2>
+    <p>JazzCash · Easypaisa</p>
+    <p class="small">Payments and withdrawals are not connected. Real cash rewards require a secure backend, user verification, and an authorized payment-provider process.</p>
+  </section>
+</main>
+<footer>© AHSAN EARN · Demo gaming rewards · No guaranteed earnings</footer>
+<script>
+(function(){
+  const COINS_KEY='ahsanEarnDemoCoins_v1';
+  const DAILY_KEY='ahsanEarnDailyClaim_v1';
+  const BEST_KEY='ahsanEarnTapBest_v1';
+  let coins=Math.max(0,Number(localStorage.getItem(COINS_KEY))||0);
+  let best=Math.max(0,Number(localStorage.getItem(BEST_KEY))||0);
+  let taps=0,seconds=15,timer=null,playing=false;
+
+  const $=id=>document.getElementById(id);
+  function save(){localStorage.setItem(COINS_KEY,String(coins));}
+  function updateWallet(){
+    $('topCoins').textContent=coins;
+    $('walletCoins').textContent=coins;
+    $('topBest').textContent=best;
+  }
+  function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function dailyRefresh(){
+    const claimed=localStorage.getItem(DAILY_KEY)===today();
+    $('dailyStatus').textContent=claimed?'Bonus already claimed today.':'Ready to claim!';
+    $('claimDaily').disabled=claimed;
+    $('claimDaily').textContent=claimed?'CLAIMED TODAY':'CLAIM DAILY BONUS';
+  }
+  $('claimDaily').addEventListener('click',()=>{
+    if(localStorage.getItem(DAILY_KEY)===today())return;
+    coins+=25;localStorage.setItem(DAILY_KEY,today());save();updateWallet();dailyRefresh();
+  });
+
+  function endGame(){
+    playing=false;clearInterval(timer);timer=null;
+    $('coin').disabled=true;$('startGame').disabled=false;
+    $('startGame').textContent='PLAY AGAIN';
+    $('gameMessage').textContent='Nice! You earned '+taps+' demo coins.';
+  }
+  $('startGame').addEventListener('click',()=>{
+    if(playing)return;
+    playing=true;taps=0;seconds=15;
+    $('tapCount').textContent=taps;$('timeLeft').textContent=seconds+'s';
+    $('gameMessage').textContent='Go! Tap the coin!';
+    $('coin').disabled=false;$('startGame').disabled=true;
+    timer=setInterval(()=>{
+      seconds--; $('timeLeft').textContent=seconds+'s';
+      if(seconds<=0)endGame();
+    },1000);
+  });
+  $('coin').addEventListener('click',()=>{
+    if(!playing)return;
+    taps++;coins++;$('tapCount').textContent=taps;
+    save();updateWallet();
+    if(taps>best){best=taps;localStorage.setItem(BEST_KEY,String(best));updateWallet();}
+  });
+  $('previewLogin').addEventListener('click',()=>{
+    const e=$('email').value.trim(),p=$('phone').value.trim();
+    $('notice').textContent=(!e&&!p)?'Enter an email or mobile number to preview.':'Preview only — no account was created.';
+  });
+  updateWallet();dailyRefresh();
+})();
+</script>
+</body>
+</html>
