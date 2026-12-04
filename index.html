@@ -3,15 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AHSAN EARN - Play & Earn</title>
+<meta name="theme-color" content="#111827">
+<title>AHSAN EARN — Play & Earn</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f0f1a;color:#fff;min-height:100vh;padding-bottom:85px}
-.hidden{display:none!important}
-.top{background:linear-gradient(135deg,#6a11cb,#2575fc);padding:16px;border-radius:0 0 25px 25px;text-align:center}
-.logo{font-size:27px;font-weight:900}.logo span{color:#FFD700}
-.balance{background:#fff;color:#111;margin:14px;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.balance b{font-size:24px;color:#2575fc}
-.card{background:#1e1e32;margin:12px;border-radius:18px;padding:16px}
-input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#2a2a44;color:#fff;font-size:15px}
-button{width:100%;padding:13px;border:none;border-radius:12px;bac
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1c2945;--text:#f8fafc;--muted:#a8b3ca;--blue:#4f8cff;--purple:#8b5cf6;--gold:#ffd166;--green:#22c55e;--line:#2b3855}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2850 0,#0b1020 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:86px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:760px;margin:auto}.hero{padding:25px 18px 18px;background:linear-gradient(135deg,#6d42dc,#2563eb);border-radius:0 0 28px 28px;box-shadow:0 12px 35px #0005}
+.brand{font-weight:900;font-size:27px;letter-spacing:.5px}.brand span{color:var(--gold)}.tag{color:#e4eaff;font-size:13px;margin-top:3px}.topline{display:flex;align-items:cente
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>AHSAN EARN — Play & Earn</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1c2945;--text:#f8fafc;--muted:#a8b3ca;--blue:#4f8cff;--purple:#8b5cf6;--gold:#ffd166;--green:#22c55e;--line:#2b3855}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2850 0,#0b1020 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:86px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:760px;margin:auto}.hero{padding:25px 18px 18px;background:linear-gradient(135deg,#6d42dc,#2563eb);border-radius:0 0 28px 28px;box-shadow:0 12px 35px #0005}
+.brand{font-weight:900;font-size:27px;letter-spacing:.5px}.brand span{color:var(--gold)}.tag{color:#e4eaff;font-size:13px;margin-top:3px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:#ffffff24;border:1px solid #ffffff38;border-radius:99px;padding:7px 11px;font-size:12px}
+.balance{margin:16px 14px 0;background:#fff;color:#17213b;border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.balance small{display:block;color:#68748c;font-weight:600}.balance strong{font-size:27px;color:#285edb}.coin{font-size:30px}
+main{padding:10px 12px}.section-title{font-size:17px;font-weight:800;margin:19px 4px 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:linear-gradient(145deg,var(--panel),#111a2e);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 22px #0002}
+.card h3{margin:8px 0 5px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.emoji{font-size:25px}
+.btn{width:100%;padding:12px 14px;border-radius:12px;color:white;font-weight:800;background:linear-gradient(100deg,var(--blue),var(--purple));margin-top:13px}
+.btn.gold{background:linear-gradient(100deg,#f59e0b,#eab308);color:#251900}.btn.green{background:linear-gradient(100deg,#16a34a,#059669)}.btn.ghost{background:#263552;border:1px solid #3a4b6c}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{background:#302817;border:1px solid #80652c;color:#ffe5a3;padding:12px;border-radius:14px;font-size:12px;line-height:1.55;margin:14px 2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.stat{font-size:22px;font-weight:900;margin-top:6px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#10182b;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.tabs-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{background:none;color:var(--muted);padding:11px 3px 9px;font-size:11px}.tab b{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:#91b6ff}
+.page{display:none}.page.active{display:block}
+label{display:block;font-size:13px;color:#cbd5e1;margin:10px 0 5px}input,select{width:100%;background:#0d1629;color:white;border:1px solid #34425f;border-radius:11px;padding:12px;outline:none}input:focus,select:focus{border-color:#78a5ff}
+.history-item{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:13px}.status{color:#fbbf24;font-size:11px}
+footer{text-align:center;color:#71809c;font-size:11px;padding:20px 8px}
+@media(max-width:420px){.grid{gap:8px}.card{padding:13px}.balance strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="topline"><div><div class="brand">AHSAN <span>EARN</span></div><div class="tag">Play • Complete tasks • Collect rewards</div></div><div class="pill">⭐ Welcome</div></div>
+  <div class="balance"><div><small>آپ کے گیم Coins</small><strong><span id="coins">100</span> 🪙</strong><small>صرف ایپ کے اندر استعمال کے لیے</small></div><div class="coin">🏆</div></div>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="section-title">آپ کا ڈیش بورڈ</div>
+  <div class="grid">
+    <div class="card"><div class="emoji">🎁</div><h3>Daily Bonus</h3><p>روزانہ ایک بار 20 گیم Coins حاصل کریں۔</p><button class="btn gold" id="dailyBtn">Bonus حاصل کریں</button><div class="muted" id="dailyStatus">آج کا بونس دستیاب ہے</div></div>
+    <div class="card"><div class="emoji">🎮</div><h3>Mini Game</h3><p>ایک سادہ ڈیمو گیم آزمائیں۔</p><button class="btn" id="gameBtn">گیم کھیلیں</button><div class="muted" id="gameStatus">یہ صرف ڈیمو ہے</div></div>
+    <div class="card"><div class="emoji">👥</div><h3>Referral</h3><p>اپنا ریفرل کوڈ دوستوں کے ساتھ شیئر کریں۔</p><button class="btn ghost" id="shareBtn">کوڈ شیئر کریں</button><div class="muted">آپ کا کوڈ: AHSAN100</div></div>
+    <div class="card"><div class="emoji">📺</div><h3>Rewarded Ads</h3><p>اصل اشتہار ابھی منسلک نہیں۔ فی الحال کوئی Coins نہیں دیے جائیں گے۔</p><button class="btn ghost" disabled>اشتہار جلد دستیاب ہوگا</button><div class="muted">Ad network integration درکار ہے</div></div>
+  </div>
+  <div class="notice">اہم: یہ ابتدائی فرنٹ اینڈ ڈیمو ہے۔ Coins اس ڈیوائس میں محفوظ ہوتے ہیں۔ حقیقی اشتہارات، سرور اکاؤنٹس، ریفرل کی تصدیق اور رقم کی ادائیگی ابھی منسلک نہیں ہیں۔ کسی ادائیگی یا کمائی کی ضمانت نہیں۔</div>
+  <div class="section-title">آپ کی سرگرمی</div>
+  <div class="card"><div class="row"><div><div class="muted">آج حاصل کیے گئے Coins</div><div class="stat" id="todayEarned">0</div></div><div><div class="muted">کل سرگرمیاں</div><div class="stat" id="activityCount">0</div></div></div></div>
+</section>
+<section id="wallet" class="page">
+  <div class="section-title">Wallet</div>
+  <div class="card"><div class="muted">گیم Coins کا بیلنس</div><div class="stat"><span id="walletCoins">100</span> 🪙</div><p class="muted">یہ Coins فی الحال صرف اس ڈیمو میں ہیں، نقد رقم نہیں۔</p></div>
+  <div class="notice">JazzCash/Easypaisa Withdraw ابھی فعال نہیں ہے۔ حقیقی ادائیگی کے لیے محفوظ backend، کاروباری ادائیگی فراہم کنندہ، شناخت/فراڈ چیک اور قانونی منظوری درکار ہے۔ اشتہار دیکھنے کے بدلے ملنے والے AdMob rewards کو نقد یا نقد کے مساوی انعام میں تبدیل نہیں کیا جا سکتا۔</div>
+</section>
+<section id="tasks" class="page">
+  <div class="section-title">Tasks</div>
+  <div class="card"><div class="emoji">🧩</div><h3>روزانہ ایپ وزٹ</h3><p>Daily Bonus استعمال کریں۔ فی الحال یہی واحد فعال ڈیمو ٹاسک ہے۔</p><button class="btn gold" id="taskDaily">Daily Bonus کھولیں</button></div>
+  <div class="card" style="margin-top:12px"><div class="emoji">📺</div><h3>اصل Rewarded Ad</h3><p>یہ فیچر تب فعال ہوگا جب Android app میں منظور شدہ ad SDK اور server-side reward verification لگائی جائے گی۔</p></div>
+</section>
+<section id="profile" class="page">
+  <div class="section-title">Profile & Activity</div>
+  <div class="card"><label for="playerName">آپ کا نام</label><input id="playerName" maxlength="30" placeholder="اپنا نام لکھیں"><button class="btn" id="saveName">نام محفوظ کریں</button><div class="muted" id="nameStatus"></div></div>
+  <div class="card" style="margin-top:12px"><div class="row"><b>حالیہ سرگرمیاں</b><span class="muted">اس ڈیوائس پر</span></div><div id="history"><div class="muted" style="padding-top:12px">ابھی کوئی سرگرمی نہیں۔</div></div></div>
+</section>
+</main>
+<footer>AHSAN EARN • Demo version</footer>
+</div>
+<nav class="tabs"><div class="tabs-inner">
+<button class="tab active" data-page="home"><b>⌂</b>Home</button>
+<button class="tab" data-page="wallet"><b>◈</b>Wallet</button>
+<button class="tab" data-page="tasks"><b>✓</b>Tasks</button>
+<button class="tab" data-page="profile"><b>☻</b>Profile</button>
+</div></nav>
+<script>
+const $=id=>document.getElementById(id);
+const dayKey=()=>new Date().toISOString().slice(0,10);
+let state={coins:100,lastDaily:"",todayEarned:0,today:dayKey(),activities:[],name:""};
+try{const saved=JSON.parse(localStorage.getItem("ahsanEarnDemo")||"null");if(saved)state={...state,...saved};}catch(e){}
+if(state.today!==dayKey()){state.today=dayKey();state.todayEarned=0;}
+function save(){localStorage.setItem("ahsanEarnDemo",JSON.stringify(state));render();}
+function addActivity(label,amount){state.activities.unshift({label,amount,time:new Date().toLocaleString()});state.activities=state.activities.slice(0,12);}
+function render(){
+$("coins").textContent=state.coins;$("walletCoins").textContent=state.coins;
+$("todayEarned").textContent=state.todayEarned;$("activityCount").textContent=state.activities.length;
+$("dailyBtn").disabled=state.lastDaily===dayKey();
+$("dailyStatus").textContent=$("dailyBtn").disabled?"آج کا بونس لے لیا گیا":"آج کا بونس دستیاب ہے";
+$("playerName").value=state.name||"";
+$("history").innerHTML=state.activities.length?state.activities.map(a=>`<div class="history-item"><span>${escapeHtml(a.label)}<br><small class="muted">${escapeHtml(a.time)}</small></span><b>+${a.amount} 🪙</b></div>`).join(""):'<div class="muted" style="padding-top:12px">ابھی کوئی سرگرمی نہیں۔</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("dailyBtn").addEventListener("click",()=>{if(state.lastDaily===dayKey())return;state.coins+=20;state.todayEarned+=20;state.lastDaily=dayKey();addActivity("Daily Bonus",20);save();});
+$("taskDaily").addEventListener("click",()=>{document.querySelector('[data-page="home"]').click();});
+$("gameBtn").addEventListener("click",()=>{$("gameStatus").textContent="ڈیمو گیم: ابھی کوئی انعام نہیں دیا گیا۔";});
+$("shareBtn").addEventListener("click",async()=>{const msg="AHSAN EARN پر آئیں! میرا ریفرل کوڈ: AHSAN100";try{if(navigator.share)await navigator.share({title:"AHSAN EARN",text:msg});else if(navigator.clipboard){await navigator.clipboard.writeText(msg);alert("ریفرل پیغام کاپی ہوگیا");}else alert(msg);}catch(e){}});
+$("saveName").addEventListener("click",()=>{state.name=$("playerName").value.trim();save();$("nameStatus").textContent="نام اس ڈیوائس پر محفوظ ہوگیا۔";});
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));}));
+render();
+</script>
+</body>
+</html>
