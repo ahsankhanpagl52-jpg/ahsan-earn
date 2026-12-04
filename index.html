@@ -1,98 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="ur">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahsan Earn - Sab Ka Faida</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHSAN EARN - Play & Earn</title>
 <style>
-body{background:#0f172a;color:white;text-align:center;font-family:sans-serif;padding:12px}
-.box{background:#1e293b;padding:18px;border-radius:15px;margin:12px 0}
-button{background:#22c55e;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:17px;margin:5px}
-.gold{background:#facc15;color:black}
-.ad{background:#facc15;color:black;padding:14px;border-radius:10px;margin:12px 0;font-weight:bold}
-.road{background:#334155;height:60px;border-radius:10px;position:relative;overflow:hidden;margin:10px 0}
-.car{position:absolute;left:0;top:10px;font-size:35px;transition:0.3s}
-.dice{font-size:60px}
-input{padding:10px;width:90%;border-radius:8px;border:none}
-</style>
-</head>
-<body>
-<h1>🎮 AHSAN EARN</h1>
-<p>Play Karo - Jeeto - Sab Ka Faida</p>
-
-<div class="box">
-<h2>Coins: <span id="coins">0</span> 🪙 = Rs. <span id="rs">0</span></h2>
-<button class="gold" onclick="dailyBonus()">🎁 DAILY BONUS +20</button>
-<p id="bonusMsg"></p>
-</div>
-
-<div class="ad">📢 AD - Watch Ad = +10 Coins<br><button onclick="watchAd()">WATCH AD</button></div>
-
-<!-- TOP PLAYERS -->
-<div class="box" style="background:#fef3c7;color:black">
-<h2>🏆 TOP PLAYERS - INAAM WALE</h2>
-<p>1. <span id="top1">Koi Nahi</span> - 👑 King</p>
-<p>2. <span id="top2">Koi Nahi</span></p>
-<p>3. <span id="top3">Koi Nahi</span></p>
-<input id="myName" placeholder="Apna Naam Likho">
-<br><br>
-<button onclick="saveName()">MERA NAAM SAVE KARO</button>
-</div>
-
-<!-- CAR -->
-<div class="box">
-<h2>🏎️ CAR GAME</h2>
-<div class="road"><div class="car" id="car">🏎️</div></div>
-<button onclick="moveCar()">CAR BHAGAO +2</button>
-<p id="carMsg"></p>
-</div>
-
-<!-- LUDO -->
-<div class="box">
-<h2>🎲 LUDO GAME</h2>
-<div class="dice" id="dice">🎲</div>
-<button onclick="rollDice()">DICE PHENKO</button>
-<p id="ludoMsg"></p>
-</div>
-
-<!-- BIKE -->
-<div class="box">
-<h2>🏍️ BIKE GAME</h2>
-<div class="road"><div class="car" id="bike">🏍️</div></div>
-<button onclick="moveBike()">BIKE BHAGAO +3</button>
-<p id="bikeMsg"></p>
-</div>
-
-<!-- REFER -->
-<div class="box">
-<h2>👥 DOST KO BULAO</h2>
-<p>Dost ko link bhejo = +15 Coins</p>
-<button onclick="shareLink()">LINK SHARE KARO</button>
-</div>
-
-<!-- WITHDRAW -->
-<div class="box">
-<h3>💸 WITHDRAW - TOP 3 KO INAAM</h3>
-<p>100 Coins = Rs.10 | Jab Ads Earning Shuru Hogi, Top 3 Ko JazzCash Milega</p>
-<input id="num" placeholder="JazzCash / Easypaisa Number">
-<br><br>
-<button onclick="withdraw()">WITHDRAW REQUEST</button>
-<p id="msg"></p>
-</div>
-
-<script>
-let coins = localStorage.getItem('coins') ? parseInt(localStorage.getItem('coins')) : 0;
-let carPos=0, bikePos=0;
-function update(){document.getElementById('coins').innerText=coins; document.getElementById('rs').innerText=(coins/10).toFixed(1); localStorage.setItem('coins',coins)}
-function watchAd(){coins+=10; alert('Ad Dekha! +10 Coins'); update()}
-function dailyBonus(){let today=new Date().toDateString(); if(localStorage.getItem('bonusDay')==today){document.getElementById('bonusMsg').innerText='Aaj Ka Bonus Mil Chuka Hai! Kal Phir Aana'}else{coins+=20; localStorage.setItem('bonusDay',today); document.getElementById('bonusMsg').innerText='Mubarak! +20 Bonus Mil Gaya'; update()}}
-function moveCar(){carPos+=20; if(carPos>280){carPos=0; coins+=20; document.getElementById('carMsg').innerText='Car Jeet Gayi! +20 Coins'} document.getElementById('car').style.left=carPos+'px'; coins+=2; update()}
-function rollDice(){let n=Math.floor(Math.random()*6)+1; let d=['','⚀','⚁','⚂','⚃','⚄','⚅']; document.getElementById('dice').innerText=d[n]; coins+=n; document.getElementById('ludoMsg').innerText='Tujhe Mila '+n+' - Total +'+n+' Coins'; update()}
-function moveBike(){bikePos+=25; if(bikePos>280){bikePos=0; coins+=30; document.getElementById('bikeMsg').innerText='Bike Jeet Gayi! +30 Coins'} document.getElementById('bike').style.left=bikePos+'px'; coins+=3; update()}
-function saveName(){let n=document.getElementById('myName').value; if(n==''){alert('Pehle Naam Likho')}else{localStorage.setItem('myName',n); document.getElementById('top1').innerText=n+' ('+coins+' Coins)'; alert('Naam Save Ho Gaya!')}}
-function shareLink(){coins+=15; update(); let link=window.location.href; if(navigator.share){navigator.share({text:'Game Khelo Coins Jeeto!',url:link})}else{alert('Link Copy Karo: '+link)}}
-function withdraw(){if(coins<100){document.getElementById('msg').innerText='Minimum 100 Coins Chahiye!'}else{document.getElementById('msg').innerText='Request Sent! '+document.getElementById('num').value}}
-if(localStorage.getItem('myName')){document.getElementById('top1').innerText=localStorage.getItem('myName')+' ('+coins+' Coins)'}
-update()
-</script>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0f0f1a;color:#fff;min-height:100vh;padding-bottom:85px}
+.hidden{display:none!important}
+.top{background:linear-gradient(135deg,#6a11cb,#2575fc);padding:16px;border-radius:0 0 25px 25px;text-align:center}
+.logo{font-size:27px;font-weight:900}.logo span{color:#FFD700}
+.balance{background:#fff;color:#111;margin:14px;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.balance b{font-size:24px;color:#2575fc}
+.card{background:#1e1e32;margin:12px;border-radius:18px;padding:16px}
+input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#2a2a44;color:#fff;font-size:15px}
+button{width:100%;padding:13px;border:none;border-radius:12px;bac
